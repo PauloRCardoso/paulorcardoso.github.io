@@ -55,12 +55,13 @@
     <link rel="stylesheet" href="styles/header.css?v=2" />
     <link rel="stylesheet" href="styles/banner.css?v=4" />
     <link rel="stylesheet" href="styles/skills.css?v=2" />
-    <link rel="stylesheet" href="styles/projects.css?v=3" />
+    <link rel="stylesheet" href="styles/projects.css?v=4" />
     <link rel="stylesheet" href="styles/demos.css?v=2" />
     <link rel="stylesheet" href="styles/hallownest.css?v=2" />
     <script src="vendor/gsap.min.js" defer></script>
     <script src="hallownest.js?v=2" defer></script>
-    <script src="project-motion.js" defer></script>
+    <script src="project-motion.js?v=2" defer></script>
+    <script src="personal-projects.js" defer></script>
     <script src="scripts.js?v=4" defer></script>
     <title>Paulo Ricardo | Desenvolvedor Full Stack</title>
   </head>
@@ -798,39 +799,283 @@
             </div>
           </div>
 
-          <div class="pc-personal-projects">
-            <div>
-              <h3>Projetos pessoais</h3>
-              <p>Código aberto no GitHub</p>
+          <div class="pc-personal-projects" id="personal-projects">
+            <h3>Projetos pessoais</h3>
+            <div class="personal-list">
+              <article>
+                <h4>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 5h6"
+                    />
+                  </svg>
+                  <span>Morphdoc</span> <small>Em breve</small>
+                </h4>
+                <div class="personal-panel" id="morphdoc">
+                  <div class="pc-demo demo-morphdoc">
+                    <!-- prettier-ignore -->
+                    <svg class="project-stage" viewBox="0 0 640 400" role="img"
+                      aria-label="Uma proposta em DOCX vira uma página HTML. A tabela continua no lugar e o prazo é editado.">
+                      <defs>
+                        <linearGradient id="doc-sky" x2="1" y2="1">
+                          <stop stop-color="#eff6ff"/><stop offset="1" stop-color="#bad4ff"/>
+                        </linearGradient>
+                        <g id="doc-page">
+                          <text y="20" font-size="22" font-weight="720">Proposta</text>
+                          <path d="M0 38H154M0 49H121" stroke="#bccde8" stroke-width="5" stroke-linecap="round"/>
+                          <rect y="67" width="160" height="30" rx="4" fill="#dfeaff"/>
+                          <g font-size="15" font-weight="600">
+                            <text x="8" y="87" fill="#0043d4">Etapa</text><text x="100" y="87" fill="#0043d4">Horas</text>
+                            <text x="8" y="118">Design</text><text x="112" y="118">24</text>
+                            <text x="8" y="149">Código</text><text x="112" y="149">56</text>
+                          </g>
+                          <path d="M0 128H160M0 160H160M90 67V160" stroke="#dce5f1"/>
+                          <text y="193" font-size="16" font-weight="600">Prazo</text>
+                        </g>
+                        <clipPath id="doc-reveal"><rect class="doc-mask" x="343" y="55" width="264" height="310"/></clipPath>
+                      </defs>
+                      <rect width="640" height="400" fill="url(#doc-sky)"/>
+                      <g class="project-shadow">
+                        <path d="M61 62H206L252 108V324Q252 338 238 338H61Q47 338 47 324V76Q47 62 61 62" fill="white"/>
+                        <path d="M206 62V95Q206 108 219 108H252" fill="#a9c6fb"/>
+                        <rect x="35" y="77" width="88" height="32" rx="6" fill="#0043d4"/>
+                        <text x="79" y="99" text-anchor="middle" font-size="17" fill="white" font-weight="700">DOCX</text>
+                        <use href="#doc-page" x="70" y="123"/>
+                        <text x="133" y="316" font-size="16">30 dias</text>
+                      </g>
+                      <g class="doc-arrow" stroke="#0050f9" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" fill="none">
+                        <path d="M275 200H327M310 183L327 200L310 217"/>
+                      </g>
+                      <g class="project-shadow">
+                        <rect x="352" y="62" width="244" height="276" rx="14" fill="#fff"/>
+                        <path d="M352 108V76Q352 62 366 62H582Q596 62 596 76V108Z" fill="#12234a"/>
+                        <g font-size="17" fill="white" font-weight="650">
+                          <text x="374" y="91">&lt;/&gt; HTML</text><text x="512" y="91" font-weight="800">B</text>
+                          <text x="539" y="91" font-style="italic">I</text><text x="563" y="91" text-decoration="underline">U</text>
+                        </g>
+                      </g>
+                      <g clip-path="url(#doc-reveal)">
+                        <use href="#doc-page" x="394" y="123"/>
+                        <rect class="doc-selection" x="452" y="298" width="65" height="24" rx="3" fill="#bee5fd"/>
+                        <text class="doc-old" x="457" y="316" font-size="16" opacity="0">30 dias</text>
+                        <text class="doc-new" x="457" y="316" font-size="16" font-weight="650">20 dias</text>
+                        <path class="doc-caret" d="M516 299V321" stroke="#0043d4" stroke-width="2"/>
+                      </g>
+                      <g class="doc-scan" opacity="0">
+                        <path d="M44 122H255M352 122H596" stroke="#337fff" stroke-width="3"/>
+                        <path d="M44 116H255M352 116H596" stroke="#7eb0ff" stroke-width="10" opacity=".35"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <p>
+                    Converta documentos do Word e PDFs em HTML, edite o conteúdo no navegador e crie
+                    modelos para reutilizar em outros documentos.
+                  </p>
+                  <span class="personal-stack">Vue.js · TypeScript · Node.js</span>
+                </div>
+              </article>
+
+              <article>
+                <h4>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="7.5" />
+                    <path d="m16 16 5 5M7.5 11l2 2 4-5" />
+                  </svg>
+                  <span>Concurza</span> <small>Em breve</small>
+                </h4>
+                <div class="personal-panel" id="concurza">
+                  <div class="pc-demo demo-concurza">
+                    <!-- prettier-ignore -->
+                    <svg class="project-stage" viewBox="0 0 640 400" role="img"
+                      aria-label="Exemplo de busca de concursos para analista no Piauí. O resultado mostra vagas, escolaridade e prazo de inscrição.">
+                      <defs>
+                        <clipPath id="contest-query"><rect class="query-mask" x="98" y="41" width="220" height="44"/></clipPath>
+                      </defs>
+                      <rect width="640" height="400" fill="#142444"/>
+                      <g fill="none" stroke="#365bea" stroke-width="40" opacity=".35">
+                        <circle cx="612" cy="384" r="270"/><circle cx="612" cy="384" r="193"/>
+                      </g>
+                      <rect x="48" y="34" width="512" height="60" rx="13" fill="white"/>
+                      <g fill="none" stroke="#365bea" stroke-width="3" stroke-linecap="round">
+                        <circle cx="76" cy="62" r="9"/><path d="M83 69L90 76"/>
+                      </g>
+                      <text x="101" y="71" font-size="21" font-weight="550" clip-path="url(#contest-query)">Analista</text>
+                      <path d="M324 46V82" stroke="#d1d9e8" stroke-width="2"/>
+                      <text class="contest-state" x="348" y="71" font-size="20" font-weight="600">Piauí</text>
+                      <path d="M446 61l6 6 6-6" fill="none" stroke="#142444" stroke-width="2.5"/>
+                      <g class="contest-go">
+                        <rect x="485" y="40" width="69" height="48" rx="9" fill="#365bea"/>
+                        <path d="M509 64h21m-9-9 9 9-9 9" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                      </g>
+                      <g class="contest-results" fill="white">
+                        <text x="48" y="139" font-size="20" font-weight="600">1 oportunidade encontrada</text>
+                        <rect x="48" y="159" width="544" height="181" rx="15"/>
+                        <g fill="#142444">
+                          <text x="73" y="201" font-weight="720" font-size="26">Analista de sistemas</text>
+                          <text x="73" y="230" font-size="18">Teresina, PI</text>
+                          <text x="565" y="201" text-anchor="end" font-size="20" font-weight="650" fill="#294cc7">4 vagas</text>
+                          <path d="M72 248H568" stroke="#dee6f3" stroke-width="2"/>
+                          <g class="contest-facts">
+                            <g font-size="17" fill="#465572"><text x="73" y="278">Escolaridade</text><text x="344" y="278">Inscrições até</text></g>
+                            <rect class="contest-mark" x="337" y="289" width="130" height="32" rx="5" fill="#a7f4dd"/>
+                            <g font-size="21" font-weight="670"><text x="73" y="313">Nível superior</text><text x="344" y="313">18 de maio</text></g>
+                          </g>
+                        </g>
+                      </g>
+                      <text x="48" y="375" font-size="16" fill="#d7e4ff">Concurso fictício</text>
+                    </svg>
+                  </div>
+                  <p>
+                    Encontre concursos por cargo, estado e remuneração. Confira os requisitos, as
+                    datas de inscrição e o conteúdo da prova com base no edital.
+                  </p>
+                  <span class="personal-stack">Nuxt · Vue.js · TypeScript</span>
+                </div>
+              </article>
+
+              <article>
+                <h4>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m2 20 6-11 3 5 5-10 7 16zM13 10l3 2 3-2M11 14l-2 4" />
+                  </svg>
+                  <span>Ascend</span> <small>Em breve</small>
+                </h4>
+                <div class="personal-panel" id="ascend">
+                  <div class="pc-demo demo-ascend">
+                    <!-- prettier-ignore -->
+                    <svg class="project-stage" viewBox="0 0 640 400" role="img"
+                      aria-label="Uma missão de leitura rende dez metros na expedição do Ascend. O marcador sobe de 1.240 para 1.250 metros.">
+                      <defs>
+                        <linearGradient id="summit-sky" x2="0" y2="1">
+                          <stop stop-color="#112c32"/><stop offset=".5" stop-color="#688e82"/><stop offset=".78" stop-color="#ffbc89"/>
+                        </linearGradient>
+                        <path id="summit-pine" d="M0 0L-7 18H-4L-11 32H-6L-15 48H15L6 32H11L4 18H7Z"/>
+                        <g id="summit-grove">
+                          <use href="#summit-pine"/><use href="#summit-pine" transform="translate(17 15) scale(.8)"/>
+                          <use href="#summit-pine" transform="translate(42 -12) scale(1.35)"/>
+                        </g>
+                      </defs>
+                      <rect width="640" height="400" fill="url(#summit-sky)"/>
+                      <path d="M273 40h3m62 27h4m165-19h3m-87-12h3m131 60h3M209 137h4M34 164h4" stroke="#fffacf" stroke-width="3" stroke-linecap="round"/>
+                      <g class="summit-sun" fill="#ffda95">
+                        <circle cx="366" cy="163" r="85" opacity=".12"/><circle cx="366" cy="163" r="61" opacity=".2"/>
+                        <circle cx="366" cy="163" r="44" fill="#ffe0a7"/>
+                      </g>
+                      <path fill="#58776d" d="M0 180L56 158L138 218L204 180L251 206L318 173L368 208L544 132L586 152L640 108V400H0Z"/>
+                      <path fill="#395951" d="M0 216L100 186L132 204L202 246L291 215L358 158L377 167L461 62L522 142L548 156L640 237V400H0Z"/>
+                      <path fill="#29463f" d="M461 62L471 147L436 203L502 179L588 242L640 237V400H0V228L112 259L230 293L335 231L404 199L384 191Z"/>
+                      <path fill="#e2e5ce" d="M377 167L461 62L522 142L483 120L477 136L460 99L434 148L432 128L413 146L416 135Z"/>
+                      <path fill="#acc5b8" d="M461 62L477 136L460 99L434 148L443 104Z"/>
+                      <path fill="#162f2b" d="M0 243L104 268L239 283L351 253L447 231L521 223L640 170V400H0Z"/>
+                      <g fill="#162f2b">
+                        <use href="#summit-grove" x="20" y="218"/><use href="#summit-grove" x="81" y="234"/>
+                        <use href="#summit-grove" x="530" y="170"/><use href="#summit-grove" x="588" y="147"/>
+                      </g>
+                      <g fill="none" stroke="#ffd681" stroke-width="4" stroke-linecap="round">
+                        <path d="M192 294Q201 263 268 259T337 232"/>
+                        <path d="M337 232C337 208 422 211 422 180L401 170L458 111" stroke-dasharray="3 9"/>
+                        <path class="summit-trail" d="M337 232C337 208 422 211 422 180" pathLength="1" stroke-dasharray="1"/>
+                      </g>
+                      <g class="summit-marker">
+                        <circle cx="422" cy="180" r="17" fill="#ffd681" opacity=".3"/>
+                        <circle cx="422" cy="180" r="9" fill="#ffd681" stroke="#162f2b" stroke-width="4"/>
+                      </g>
+                      <g fill="#fffcf5" font-weight="650">
+                        <text x="38" y="53" font-size="21">Minha expedição</text>
+                        <text x="35" y="115" font-size="54" letter-spacing="-2" fill="#ffdf9c"><tspan class="summit-height">1.250</tspan> m</text>
+                        <rect x="32" y="290" width="576" height="82" rx="16" fill="#263d32"/>
+                        <circle cx="76" cy="331" r="19" fill="none" stroke="#b4e1a1" stroke-width="3"/>
+                        <g class="summit-check">
+                          <circle cx="76" cy="331" r="19" fill="#b4e1a1"/>
+                          <path d="M67 331l6 6 12-13" stroke="#162f2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        </g>
+                        <text x="116" y="322" font-size="16" fill="#c9dbcf">Missão curta</text>
+                        <text x="116" y="350" font-size="22">Ler dez páginas</text>
+                        <text class="summit-reward" x="572" y="340" text-anchor="end" font-size="26" fill="#ffd681">+10 m</text>
+                      </g>
+                    </svg>
+                  </div>
+                  <p>
+                    Organize o dia em missões e transforme cada conquista em metros de uma escalada.
+                    Se precisar de uma pausa, você mantém a altitude alcançada.
+                  </p>
+                  <span class="personal-stack">React Native · Expo · TypeScript</span>
+                </div>
+              </article>
+
+              <article>
+                <h4>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="5" width="20" height="15" rx="3" />
+                    <path d="m10 9 5 3.5-5 3.5z" />
+                  </svg>
+                  <span>AnimeLand</span>
+                </h4>
+                <div class="personal-panel" id="animeland">
+                  <div class="pc-demo demo-animeland">
+                    <!-- prettier-ignore -->
+                    <svg class="project-stage" viewBox="0 0 640 400" role="img"
+                      aria-label="A busca encontra a série fictícia Trem da Lua. O episódio 8 aparece nos favoritos quando é lançado.">
+                      <defs>
+                        <linearGradient id="anime-sky" x2="0" y2="1">
+                          <stop stop-color="#231c55"/><stop offset=".48" stop-color="#9655aa"/><stop offset=".76" stop-color="#ff977c"/>
+                        </linearGradient>
+                        <pattern id="anime-windows" width="29" height="30" patternUnits="userSpaceOnUse">
+                          <path d="M3 2h8M17 16h6" stroke="#fdb38b" stroke-width="4"/>
+                        </pattern>
+                        <clipPath id="anime-query"><rect class="anime-mask" x="93" y="32" width="260" height="48"/></clipPath>
+                        <g id="anime-coach">
+                          <rect width="153" height="45" rx="6" fill="#282446"/>
+                          <path d="M5 4H148" stroke="#ffc3b1" stroke-width="3"/>
+                          <path d="M10 18h23m7 0h23m7 0h23m7 0h23m7 0h14" stroke="#ffdb9a" stroke-width="13"/>
+                          <path d="M0 33h153" stroke="#df5384" stroke-width="4"/>
+                        </g>
+                      </defs>
+                      <rect width="640" height="400" fill="url(#anime-sky)"/>
+                      <circle cx="465" cy="145" r="92" fill="#ffb9bd" opacity=".13"/>
+                      <circle cx="465" cy="145" r="67" fill="#ffe0bb"/>
+                      <g class="anime-clouds" fill="#ffb8c1" opacity=".65">
+                        <path d="M341 154h80l41-6h54l-41-5h-72zM485 174h120l-63-9zM192 119h115l-38-8z"/>
+                      </g>
+                      <path d="M0 104h4m284-12h3m46-41h3m60 51h3m131-33h4m-9 52h3M562 148h4" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                      <path class="anime-star" d="M315 119l98-48" stroke="#ffeac7" stroke-width="2" opacity="0"/>
+                      <path d="M0 221V171H30V133H89V207H161V195H229V155H254V205H319V175H355V222H430V207H480V182H529V127H588V175H640V300H0Z" fill="#533373"/>
+                      <g fill="#2c234d"><path id="anime-city" d="M0 185H45V231H78V207H115V257H169V218H212V246H286V205H312V193H336V241H380V203H406V246H508V206H545V153H572V180H614V121H640V300H0Z"/></g>
+                      <use href="#anime-city" fill="url(#anime-windows)" opacity=".4"/>
+                      <g stroke="#191932" fill="none">
+                        <path d="M29 276V102M10 123H52M587 276V82M568 103H606" stroke-width="6"/>
+                        <path d="M0 120Q289 202 587 103L640 117M0 142Q269 223 587 125L640 131" stroke-width="2"/>
+                      </g>
+                      <g class="anime-train">
+                        <use href="#anime-coach" x="-106" y="230"/><use href="#anime-coach" x="51" y="230"/>
+                        <use href="#anime-coach" x="208" y="230"/><use href="#anime-coach" x="365" y="230"/>
+                      </g>
+                      <path d="M0 273H640V400H0Z" fill="#16172c"/>
+                      <rect x="40" y="31" width="271" height="50" rx="25" fill="#16172c"/>
+                      <g fill="none" stroke="#ffa0cc" stroke-width="3" stroke-linecap="round">
+                        <circle cx="68" cy="54" r="9"/><path d="M75 61l7 7"/>
+                      </g>
+                      <g fill="white" font-weight="600">
+                        <text x="96" y="63" font-size="20" clip-path="url(#anime-query)">Trem da Lua</text>
+                        <text x="39" y="321" font-size="29" font-weight="730">Trem da Lua</text>
+                        <text x="40" y="360" font-size="20" fill="#ddd9f8">Temporada 1 · Episódio <tspan class="anime-episode">8</tspan></text>
+                        <path class="anime-bookmark" d="M543 303h33v46l-16-11-17 11z" fill="#ff80b8" stroke="#ff80b8" stroke-width="4" stroke-linejoin="round"/>
+                        <text class="anime-saved" x="513" y="333" text-anchor="end" font-size="19" fill="#ffadd3">Nos favoritos</text>
+                        <g class="anime-new">
+                          <rect x="263" y="297" width="79" height="30" rx="15" fill="#ff98c6"/>
+                          <text x="302" y="318" text-anchor="middle" fill="#301c41" font-size="17" font-weight="700">Novo</text>
+                        </g>
+                      </g>
+                    </svg>
+                  </div>
+                  <p>
+                    Busque animes pelo nome, acompanhe os lançamentos por data e salve suas séries
+                    favoritas para encontrar o episódio mais recente.
+                  </p>
+                  <span class="personal-stack">Vue.js · Node.js · MongoDB</span>
+                </div>
+              </article>
             </div>
-            <ul>
-              <li>
-                <div><strong>AnimeLand</strong><span>Vue.js · Node.js · MongoDB</span></div>
-                <a
-                  href="https://github.com/PauloRCardoso/animeland-site"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Ver AnimeLand no GitHub"
-                >
-                  <svg class="icon icon-github" aria-hidden="true">
-                    <use href="images/icons.svg#github" />
-                  </svg>
-                </a>
-              </li>
-              <li>
-                <div><strong>Currency Converter</strong><span>Vue.js · API de moedas</span></div>
-                <a
-                  href="https://github.com/PauloRCardoso/currency-converter"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Ver Currency Converter no GitHub"
-                >
-                  <svg class="icon icon-github" aria-hidden="true">
-                    <use href="images/icons.svg#github" />
-                  </svg>
-                </a>
-              </li>
-            </ul>
           </div>
         </section>
 

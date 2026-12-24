@@ -1,4 +1,4 @@
-// As duas demonstrações usam o mesmo relógio para a ilustração e seus textos.
+// As demonstrações usam o mesmo relógio para a ilustração e seus textos.
 function orbySequence(tl) {
   const flight = document.querySelector('.demo-orby .route')
   const plane = document.querySelector('.demo-orby .plane')
@@ -172,8 +172,11 @@ function gojusSequence(tl) {
     .fromTo('.inbox', { x: 32 }, { x: 0, opacity: 1, duration: 0.5, immediateRender: false }, 11.5)
 }
 
-function setupProjectMovie(name, build) {
-  const preview = document.querySelector('.demo-' + name.toLowerCase())
+function setupProjectMovie(
+  name,
+  build,
+  preview = document.querySelector('.demo-' + name.toLowerCase())
+) {
   const button = document.createElement('button')
   button.type = 'button'
   button.className = 'project-playback'
@@ -198,7 +201,7 @@ function setupProjectMovie(name, build) {
         paused: true,
         defaults: { ease: 'power3.out' },
       })
-      build(tl)
+      const restoreFrame = build(tl, preview)
       let visible = false
       function sync() {
         tl.paused(!visible || paused || document.hidden)
@@ -221,6 +224,7 @@ function setupProjectMovie(name, build) {
         sync()
       }
       return () => {
+        restoreFrame?.()
         observer.disconnect()
         document.removeEventListener('visibilitychange', sync)
         button.hidden = true
