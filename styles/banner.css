@@ -9,11 +9,18 @@
   overflow: hidden;
 }
 .pc-landscape {
+  --horizon: #c1cfe9;
+  --ground: #1e2338;
   position: absolute;
   inset: 0 0 -8%;
   z-index: -2;
   pointer-events: none;
   container-type: size;
+  background: linear-gradient(var(--sky) 38%, var(--horizon) 72%, var(--ground) 80%);
+}
+body[data-theme='night'] .pc-landscape {
+  --horizon: #161d33;
+  --ground: #0b0e17;
 }
 
 .pc-village,
@@ -23,15 +30,26 @@
   inset: 0;
 }
 .pc-village {
+  /* O cenário e seus elementos compartilham a proporção original dos dois fundos. */
+  height: 100%;
+  aspect-ratio: 1672 / 941;
+  inset-inline: 50% auto;
+  /* Centraliza até que a borda direita alcance o personagem em telas quase quadradas. */
+  translate: min(-50%, 50cqw - 80%) 0;
   isolation: isolate;
   background:
     radial-gradient(ellipse 6% 1% at 69% 77%, #161c3975, transparent),
     radial-gradient(ellipse 12% 20% at 68% 58%, #fafdff, transparent),
-    url('../images/hallownest/village-day.webp') center / 100% 100% no-repeat;
+    url('../images/hallownest/village-day.webp') center / cover no-repeat;
+}
+@container (aspect-ratio > 1672 / 941) {
+  .pc-village {
+    mask-image: linear-gradient(90deg, transparent, #000 10% 90%, transparent);
+  }
 }
 .pc-village::before {
   content: '';
-  background: url('../images/hallownest/village-night.webp') center / 100% 100% no-repeat;
+  background: url('../images/hallownest/village-night.webp') center / cover no-repeat;
   opacity: 0;
 }
 body[data-theme='night'] .pc-village::before {
@@ -252,9 +270,7 @@ body[data-theme='night'] .pc-banner-background.day {
   }
   /* Garante espaço para o banco e a entrada da casa em torno do personagem. */
   .pc-village {
-    width: max(100%, 177.7cqh);
-    left: clamp(100% - 177.7cqh, 50% - 123cqh, 0px);
-    right: auto;
+    translate: clamp(-69.1%, 50cqw - 100%, -50%) 0;
   }
   .pc-village::after {
     display: none;
