@@ -2,15 +2,15 @@
 // animado com GSAP a partir dos atributos data-* gravados nos próprios SVGs.
 
 const SVG_NS = 'http://www.w3.org/2000/svg'
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 // `count` vale para uma tela de 1440px e diminui em telas menores.
 const AREA_PARTICLES = {
-  dirtmouth: { type: 'dust', count: 28, colors: ['#8d99a8'] },
+  dirtmouth: { type: 'dust', count: 44, colors: ['#fff', '#fff9c7'] },
   greenpath: { type: 'spores', count: 32, colors: ['#6fbf7e', '#a8e0a2'] },
   'queens-gardens': { type: 'petals', count: 26, colors: ['#f1bfd4', '#f7dbe7'] },
   'white-palace': { type: 'motes', count: 30, colors: ['#d8b96a', '#e9d49a'] },
-  'forgotten-crossroads': { type: 'dust', count: 26, colors: ['#9fb2d0', '#9fb2d0', '#ff9a3c'] },
+  'forgotten-crossroads': { type: 'dust', count: 52, colors: ['#bbedff', '#ffffff', '#ffc676'] },
   'city-of-tears': { type: 'rain', count: 120, colors: ['#4ec8ff', '#9fdcff'] },
   deepnest: { type: 'fall', count: 22, colors: ['#aab3c8'] },
   'the-abyss': { type: 'motes', count: 34, colors: ['#dfe7ff'] },
@@ -20,13 +20,14 @@ let currentHallownestArea = ''
 const areaBuilds = new Map()
 const areaTimelines = new Map()
 
-function showHallownestArea(depth = document.body.dataset.depth || '1') {
+function showHallownestArea(depth, themeChange) {
   const body = document.body
   const area = document.querySelector(
     `.pc-area[data-theme-area="${body.dataset.theme}"][data-depth="${depth}"]`
   )
   if (!area) return
 
+  if (area.dataset.area === currentHallownestArea) return
   body.dataset.depth = depth
   document.querySelectorAll('.pc-area.is-active').forEach((element) => {
     if (element !== area) element.classList.remove('is-active')
@@ -34,25 +35,35 @@ function showHallownestArea(depth = document.body.dataset.depth || '1') {
   area.classList.add('is-active')
   playHallownestArea(area)
 
-  if (area.dataset.area === currentHallownestArea) return
   // Na primeira área, o logo mostra ~/Paulo/Ricardo$ por um instante antes do `cd`.
   const delay = currentHallownestArea ? 0 : 1200
   currentHallownestArea = area.dataset.area
-  typeLogoPath(`Hallownest/${toDirectoryName(area.dataset.name)}`, delay)
+  clearTimeout(logoTypingTimer)
+  if (themeChange) {
+    // O caminho fica inteiro enquanto o círculo de luz atravessa o cabeçalho.
+    themeChange.then(() => {
+      if (area.classList.contains('is-active')) typeLogoPath(area)
+    })
+  } else {
+    typeLogoPath(area, delay)
+  }
 }
 
-// Só a área visível anima; as outras pausam depois do fade-out.
+// Só a área visível anima.
 function playHallownestArea(activeArea) {
   buildHallownestArea(activeArea).then(() => {
-    if (activeArea.classList.contains('is-active')) areaTimelines.get(activeArea)?.play()
+    if (document.hidden || motionPreference.matches || !activeArea.classList.contains('is-active'))
+      return
+    if (!areaTimelines.has(activeArea) && window.gsap) {
+      areaTimelines.set(activeArea, animateHallownestArea(activeArea))
+    }
+    areaTimelines.get(activeArea)?.play()
   })
 
   areaTimelines.forEach((timeline, area) => {
     if (area === activeArea) return
 
-    gsap.delayedCall(1.2, () => {
-      if (!area.classList.contains('is-active')) timeline.pause()
-    })
+    timeline.pause()
   })
 
   const whenIdle = window.requestIdleCallback || ((callback) => setTimeout(callback, 800))
@@ -65,8 +76,13 @@ function playHallownestArea(activeArea) {
 
 function buildHallownestArea(area) {
   if (!areaBuilds.has(area)) {
-    const build = fetch(`images/hallownest/${area.dataset.area}.svg`)
-      .then((response) => response.text())
+    const art = area.querySelector('.pc-area-side')
+      ? fetch(`images/hallownest/${area.dataset.area}.svg`).then((response) => {
+          if (!response.ok) throw new Error(response.statusText)
+          return response.text()
+        })
+      : Promise.resolve('')
+    const build = art
       .then((markup) => {
         area.querySelectorAll('.pc-area-side').forEach((side, index) => {
           // Prefixa os ids dos gradientes para não repetirem entre as duas laterais.
@@ -75,10 +91,6 @@ function buildHallownestArea(area) {
             .replaceAll('id="', `id="${prefix}`)
             .replaceAll('url(#', `url(#${prefix}`)
         })
-        // A timeline fica num Map à parte: timelines do GSAP são "thenables", e devolvê-las
-        // de um .then() faria a Promise esperar a animação (infinita) terminar.
-        const timeline = animateHallownestArea(area)
-        if (timeline) areaTimelines.set(area, timeline)
       })
       .catch((error) => {
         // Sem a área montada o site segue normal, só sem o fundo animado dela.
@@ -92,8 +104,6 @@ function buildHallownestArea(area) {
 }
 
 function animateHallownestArea(area) {
-  if (!window.gsap || prefersReducedMotion) return null
-
   const timeline = gsap.timeline({ paused: true })
   area.querySelectorAll('.pc-area-side svg').forEach((svg) => animateArt(svg, timeline))
   createParticles(area, timeline)
@@ -114,7 +124,14 @@ function animateArt(svg, timeline) {
     gsap.set(element, { svgOrigin, rotation: -angle })
     timeline.to(
       element,
-      { svgOrigin, rotation: angle, duration: random(2.6, 4.8), ease: 'sine.inOut', yoyo: true, repeat: -1 },
+      {
+        svgOrigin,
+        rotation: angle,
+        duration: random(2.6, 4.8),
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+      },
       random(0, 2)
     )
   })
@@ -122,7 +139,13 @@ function animateArt(svg, timeline) {
   each('[data-drift]', (element) => {
     timeline.to(
       element,
-      { x: Number(element.dataset.drift), duration: random(6, 10), ease: 'sine.inOut', yoyo: true, repeat: -1 },
+      {
+        x: Number(element.dataset.drift),
+        duration: random(6, 10),
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+      },
       random(0, 3)
     )
   })
@@ -179,7 +202,13 @@ function animateArt(svg, timeline) {
     const [thread, spider] = element.children
     const drop = Number(element.dataset.spider)
     const length = Number(element.dataset.len)
-    const motion = { duration: random(3, 5.5), ease: 'sine.inOut', yoyo: true, repeat: -1, repeatDelay: 0.8 }
+    const motion = {
+      duration: random(3, 5.5),
+      ease: 'sine.inOut',
+      yoyo: true,
+      repeat: -1,
+      repeatDelay: 0.8,
+    }
     const start = random(0, 3)
     timeline.to(spider, { y: drop, ...motion }, start)
     timeline.to(
@@ -211,7 +240,7 @@ function createParticles(area, timeline) {
   const height = window.innerHeight
   const svg = createSvgElement(
     'svg',
-    { class: 'pc-area-particles', viewBox: `0 0 ${width} ${height}`, preserveAspectRatio: 'xMidYMid slice' },
+    { class: 'pc-area-particles', viewBox: `0 0 ${width} ${height}`, preserveAspectRatio: 'none' },
     area
   )
   const count = Math.round(config.count * gsap.utils.clamp(0.4, 1, width / 1440))
@@ -257,7 +286,13 @@ function fallingParticle({ svg, timeline, width, height }, shape, { duration, sw
   timeline.fromTo(
     wrapper,
     { x: () => edgeX(width), y: -20 },
-    { y: height + 20, duration: random(...duration), ease: 'none', repeat: -1, repeatRefresh: true },
+    {
+      y: height + 20,
+      duration: random(...duration),
+      ease: 'none',
+      repeat: -1,
+      repeatRefresh: true,
+    },
     random(0, 16)
   )
   timeline.to(
@@ -269,7 +304,11 @@ function fallingParticle({ svg, timeline, width, height }, shape, { duration, sw
 
 function rainSplash({ svg, width, height, shared, color }) {
   shared.splashes ??= Array.from({ length: 16 }, () =>
-    createSvgElement('ellipse', { fill: 'none', stroke: color, 'stroke-width': 1, opacity: 0 }, svg)
+    createSvgElement(
+      'ellipse',
+      { cx: 0, cy: 0, rx: 0, ry: 0, fill: 'none', stroke: color, 'stroke-width': 1, opacity: 0 },
+      svg
+    )
   )
   shared.nextSplash = ((shared.nextSplash ?? -1) + 1) % shared.splashes.length
 
@@ -277,7 +316,13 @@ function rainSplash({ svg, width, height, shared, color }) {
   gsap.fromTo(
     shared.splashes[shared.nextSplash],
     { attr: { cx: random(0, width), cy: height - random(4, 28), rx: 1, ry: 0.4 }, opacity: 0.7 },
-    { attr: { rx: random(6, 11), ry: random(1.5, 3) }, opacity: 0, duration: 0.45, ease: 'power1.out', overwrite: true }
+    {
+      attr: { rx: random(6, 11), ry: random(1.5, 3) },
+      opacity: 0,
+      duration: 0.45,
+      ease: 'power1.out',
+      overwrite: true,
+    }
   )
 }
 
@@ -286,18 +331,27 @@ const PARTICLES = {
     const { svg, timeline, width, height, color } = scene
     const random = gsap.utils.random
     const wrapper = createSvgElement('g', {}, svg)
-    const mote = createSvgElement('circle', { r: random(0.8, 2.2), fill: color, opacity: random(0.3, 0.75) }, wrapper)
-
+    const radius = random(0.9, 2.6)
+    const mote = createSvgElement('g', {}, wrapper)
+    createSvgElement('circle', { r: radius * 3, fill: color, opacity: 0.16 }, mote)
+    createSvgElement('circle', { r: radius, fill: color }, mote)
+    const duration = random(9, 24)
+    const start = random(0, 6)
     timeline.fromTo(
       wrapper,
-      { x: -20, y: () => random(height * 0.15, height) },
-      { x: width + 20, duration: random(22, 40), ease: 'none', repeat: -1, repeatRefresh: true },
-      random(0, 20)
+      { x: () => random(width * 0.36, width), y: height + 12 },
+      { y: -12, duration, ease: 'none', repeat: -1, repeatRefresh: true },
+      start
     )
     timeline.to(
       mote,
-      { y: random(-30, 30), duration: random(3, 6), ease: 'sine.inOut', yoyo: true, repeat: -1 },
-      random(0, 3)
+      { x: random(-60, 60), duration: random(2.2, 5), ease: 'sine.inOut', yoyo: true, repeat: -1 },
+      start
+    )
+    timeline.to(
+      mote,
+      { opacity: 0.08, duration: random(0.9, 2.6), ease: 'sine.inOut', yoyo: true, repeat: -1 },
+      start
     )
   },
 
@@ -321,7 +375,13 @@ const PARTICLES = {
     const direction = Math.random() < 0.5 ? -1 : 1
     scene.timeline.to(
       petal,
-      { rotation: 360 * direction, transformOrigin: '50% 50%', duration: random(3, 6), ease: 'none', repeat: -1 },
+      {
+        rotation: 360 * direction,
+        transformOrigin: '50% 50%',
+        duration: random(3, 6),
+        ease: 'none',
+        repeat: -1,
+      },
       0
     )
     scene.timeline.to(
@@ -344,7 +404,11 @@ const PARTICLES = {
   rain(scene) {
     const { svg, timeline, width, height, shared, color } = scene
     const random = gsap.utils.random
-    shared.rain ??= createSvgElement('g', { transform: `rotate(9 ${width / 2} ${height / 2})` }, svg)
+    shared.rain ??= createSvgElement(
+      'g',
+      { transform: `rotate(9 ${width / 2} ${height / 2})` },
+      svg
+    )
 
     const depth = Math.random()
     const length = 12 + depth * 28
@@ -391,7 +455,10 @@ function toDirectoryName(name) {
 let logoTypingTimer = 0
 
 // Apaga o caminho antigo do logo e digita o novo, como num `cd` no terminal.
-function typeLogoPath(target, delay = 0) {
+function typeLogoPath(area, delay = 0) {
+  const directory = toDirectoryName(area.dataset.name)
+  const compact = window.innerWidth < 480 || (window.innerWidth > 760 && window.innerWidth < 1024)
+  const target = compact ? directory : `Hallownest/${directory}`
   const path = document.querySelector('.pc-header-logo-path')
   const render = (text) => {
     path.replaceChildren(
@@ -405,35 +472,37 @@ function typeLogoPath(target, delay = 0) {
 
   clearTimeout(logoTypingTimer)
 
-  if (prefersReducedMotion) {
+  if (motionPreference.matches) {
     render(target)
     return
   }
 
   const step = () => {
+    if (motionPreference.matches) return render(target)
     const current = path.textContent
     if (current === target) return
 
     const isErasing = !target.startsWith(current)
     render(isErasing ? current.slice(0, -1) : target.slice(0, current.length + 1))
-    logoTypingTimer = setTimeout(step, isErasing ? 28 : 55)
+    logoTypingTimer = setTimeout(step, isErasing ? 14 : 32)
   }
 
   logoTypingTimer = setTimeout(step, delay)
 }
 
-function runHallownestScript() {
-  if (!('IntersectionObserver' in window)) return
+function syncAreaMotion() {
+  const area = document.querySelector('.pc-area.is-active')
+  if (document.hidden || motionPreference.matches) {
+    areaTimelines.forEach((timeline) => timeline.pause())
+  } else if (area) {
+    playHallownestArea(area)
+  }
+}
+document.addEventListener('visibilitychange', syncAreaMotion)
+motionPreference.addEventListener('change', syncAreaMotion)
 
-  // Observa uma faixa fina no meio da tela: a área muda quando a seção cruza o centro.
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) showHallownestArea(entry.target.dataset.depth)
-      })
-    },
-    { rootMargin: '-49% 0px -50% 0px' }
+for (const query of ['(max-width: 479px)', '(min-width: 761px) and (max-width: 1023px)']) {
+  matchMedia(query).addEventListener('change', () =>
+    typeLogoPath(document.querySelector('.pc-area.is-active'))
   )
-
-  document.querySelectorAll('section[data-depth]').forEach((section) => observer.observe(section))
 }

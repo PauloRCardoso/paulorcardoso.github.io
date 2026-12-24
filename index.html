@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f7f8fb" />
+    <meta name="theme-color" content="#edf6fc" />
     <meta name="title" content="Paulo Ricardo | Desenvolvedor Full Stack" />
     <meta
       name="description"
@@ -43,63 +43,99 @@
 
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
-      integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
+      rel="preload"
+      href="fonts/newsreader-italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
-    <link rel="stylesheet" href="styles/main.css" />
-    <link rel="stylesheet" href="styles/header.css" />
-    <link rel="stylesheet" href="styles/banner.css" />
-    <link rel="stylesheet" href="styles/skills.css" />
-    <link rel="stylesheet" href="styles/projects.css" />
-    <link rel="stylesheet" href="styles/hallownest.css" />
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js"
-      integrity="sha512-oJ8QbaQThQoJZ7oEv+29jfPM6CcP+zUxh3PKJs1vyOhx0UraUrE7PQgeItu3dOuCJyrzWpoYMsVjkkPEBzbUqw=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-      defer
-    ></script>
-    <script src="hallownest.js" defer></script>
-    <script src="scripts.js" defer></script>
+    <link rel="stylesheet" href="styles/main.css?v=2" />
+    <link rel="stylesheet" href="styles/header.css?v=2" />
+    <link rel="stylesheet" href="styles/banner.css?v=4" />
+    <link rel="stylesheet" href="styles/skills.css?v=2" />
+    <link rel="stylesheet" href="styles/projects.css?v=3" />
+    <link rel="stylesheet" href="styles/demos.css?v=2" />
+    <link rel="stylesheet" href="styles/hallownest.css?v=2" />
+    <script src="vendor/gsap.min.js" defer></script>
+    <script src="hallownest.js?v=2" defer></script>
+    <script src="project-motion.js" defer></script>
+    <script src="scripts.js?v=4" defer></script>
     <title>Paulo Ricardo | Desenvolvedor Full Stack</title>
   </head>
-  <body data-theme="day">
+  <body data-theme="day" data-top>
+    <script>
+      try {
+        const theme = localStorage.getItem('THEME')
+        if (theme === 'night' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.body.dataset.theme = 'night'
+        }
+      } catch {
+        if (matchMedia('(prefers-color-scheme: dark)').matches)
+          document.body.dataset.theme = 'night'
+      }
+    </script>
     <a class="pc-skip-link" href="#main-content">Ir para o conteúdo</a>
 
     <div class="pc-world" aria-hidden="true">
-      <div class="pc-area" data-theme-area="day" data-depth="1" data-area="dirtmouth" data-name="Dirtmouth">
+      <div
+        class="pc-area"
+        data-theme-area="day"
+        data-depth="2"
+        data-area="greenpath"
+        data-name="Greenpath"
+      >
         <div class="pc-area-side pc-area-side--left"></div>
         <div class="pc-area-side pc-area-side--right"></div>
       </div>
-      <div class="pc-area" data-theme-area="day" data-depth="2" data-area="greenpath" data-name="Greenpath">
+      <div
+        class="pc-area"
+        data-theme-area="day"
+        data-depth="3"
+        data-area="queens-gardens"
+        data-name="Queen's Gardens"
+      >
         <div class="pc-area-side pc-area-side--left"></div>
         <div class="pc-area-side pc-area-side--right"></div>
       </div>
-      <div class="pc-area" data-theme-area="day" data-depth="3" data-area="queens-gardens" data-name="Queen's Gardens">
+      <div
+        class="pc-area"
+        data-theme-area="day"
+        data-depth="4"
+        data-area="white-palace"
+        data-name="White Palace"
+      >
         <div class="pc-area-side pc-area-side--left"></div>
         <div class="pc-area-side pc-area-side--right"></div>
       </div>
-      <div class="pc-area" data-theme-area="day" data-depth="4" data-area="white-palace" data-name="White Palace">
+      <div
+        class="pc-area"
+        data-theme-area="night"
+        data-depth="2"
+        data-area="city-of-tears"
+        data-name="City of Tears"
+      >
         <div class="pc-area-side pc-area-side--left"></div>
         <div class="pc-area-side pc-area-side--right"></div>
       </div>
-      <div class="pc-area" data-theme-area="night" data-depth="1" data-area="forgotten-crossroads" data-name="Forgotten Crossroads">
+      <div
+        class="pc-area"
+        data-theme-area="night"
+        data-depth="3"
+        data-area="deepnest"
+        data-name="Deepnest"
+      >
         <div class="pc-area-side pc-area-side--left"></div>
         <div class="pc-area-side pc-area-side--right"></div>
       </div>
-      <div class="pc-area" data-theme-area="night" data-depth="2" data-area="city-of-tears" data-name="City of Tears">
-        <div class="pc-area-side pc-area-side--left"></div>
-        <div class="pc-area-side pc-area-side--right"></div>
-      </div>
-      <div class="pc-area" data-theme-area="night" data-depth="3" data-area="deepnest" data-name="Deepnest">
-        <div class="pc-area-side pc-area-side--left"></div>
-        <div class="pc-area-side pc-area-side--right"></div>
-      </div>
-      <div class="pc-area" data-theme-area="night" data-depth="4" data-area="the-abyss" data-name="The Abyss">
+      <div
+        class="pc-area"
+        data-theme-area="night"
+        data-depth="4"
+        data-area="the-abyss"
+        data-name="The Abyss"
+      >
         <div class="pc-area-side pc-area-side--left"></div>
         <div class="pc-area-side pc-area-side--right"></div>
       </div>
@@ -108,8 +144,8 @@
     <div class="pc-page-container">
       <header class="pc-header">
         <a class="pc-header-logo" href="#home" aria-label="Paulo Ricardo — início">
-          ~/<span class="pc-header-logo-path"><span>Paulo</span>/<span>Ricardo</span></span><b>$</b
-          ><span class="pc-header-logo-cursor" aria-hidden="true"></span>
+          ~/<span class="pc-header-logo-path"><span>Paulo</span>/<span>Ricardo</span></span
+          ><b>$</b><span class="pc-header-logo-cursor" aria-hidden="true"></span>
         </a>
         <nav aria-label="Navegação principal">
           <ul class="pc-header-links">
@@ -117,32 +153,92 @@
             <li><a class="pc-header-link" href="#about">Atuação</a></li>
             <li><a class="pc-header-link" href="#projects">Projetos</a></li>
             <li><a class="pc-header-link" href="#contact">Contato</a></li>
-            <li><a class="pc-header-link pc-header-link--cv" href="docs/cv.pdf" download>CV</a></li>
           </ul>
         </nav>
+        <div class="pc-tools">
+          <a class="pc-cv" href="docs/cv.pdf" download aria-label="Baixar currículo em PDF"
+            >CV
+            <svg class="icon icon-download" aria-hidden="true">
+              <use href="images/icons.svg#download" /></svg
+          ></a>
+          <button
+            id="pc-switch-sound"
+            type="button"
+            aria-label="Ativar música"
+            title="Ativar música"
+            aria-pressed="false"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 4 5.5 9H2v6h3.5l5.5 5Z" />
+              <path class="pc-silent" d="m16 10 5 5m-5 0 5-5" />
+              <path class="pc-audible" d="M15.5 8a6 6 0 0 1 0 8M18.5 5a10 10 0 0 1 0 14" />
+            </svg>
+          </button>
+          <span id="pc-sound-status" role="status"></span>
+          <button id="pc-switch-theme" type="button" aria-label="Ativar tema escuro">
+            <svg class="icon icon-sun" aria-hidden="true"><use href="images/icons.svg#sun" /></svg
+            ><svg class="icon icon-moon" aria-hidden="true">
+              <use href="images/icons.svg#moon" />
+            </svg>
+          </button>
+        </div>
       </header>
 
       <main class="pc-sections" id="main-content">
         <section class="pc-banner" id="home" data-depth="1">
+          <div class="pc-landscape" aria-hidden="true">
+            <div class="pc-village">
+              <div class="pc-lantern"></div>
+              <img
+                class="pc-banner-background day"
+                src="images/hollow-knight-day.webp"
+                width="800"
+                height="800"
+                alt=""
+                aria-hidden="true"
+              />
+              <img
+                class="pc-banner-background night"
+                src="images/hallownest/knight-night.webp"
+                width="850"
+                height="850"
+                alt=""
+                aria-hidden="true"
+              />
+            </div>
+          </div>
+          <div
+            class="pc-area"
+            aria-hidden="true"
+            data-theme-area="day"
+            data-depth="1"
+            data-area="dirtmouth"
+            data-name="Dirtmouth"
+          ></div>
+          <div
+            class="pc-area"
+            aria-hidden="true"
+            data-theme-area="night"
+            data-depth="1"
+            data-area="forgotten-crossroads"
+            data-name="Forgotten Crossroads"
+          ></div>
           <div class="pc-banner-content">
-            <p class="pc-eyebrow">Desenvolvedor Full Stack · Web &amp; Mobile</p>
-            <h1>Produtos digitais <span>do frontend ao backend.</span></h1>
+            <h1>Paulo Ricardo<span>.</span></h1>
+            <p class="pc-role">Desenvolvedor Full Stack</p>
             <p class="pc-banner-summary">
-              Sou Paulo Ricardo, desenvolvedor com <strong>+7 anos de experiência</strong>. Crio,
-              evoluo e mantenho interfaces com <strong>Vue.js e TypeScript</strong>, atuo em APIs,
-              regras de negócio e integrações com <strong>Python e Django</strong> e desenvolvo
-              aplicativos com <strong>React Native</strong>.
+              Há mais de <strong>7 anos</strong> desenvolvo produtos para web e mobile. Meu foco é o
+              frontend com <strong>Vue.js e TypeScript</strong>. Também trabalho com
+              <strong>Python e Django</strong> no backend e <strong>React Native</strong> nos
+              aplicativos.
             </p>
-
-            <ul class="pc-banner-highlights" aria-label="Destaques profissionais">
-              <li><strong>+7 anos</strong><span>de experiência</span></li>
-              <li><strong>Web + Mobile</strong><span>produtos em evolução</span></li>
-              <li><strong>Full Stack</strong><span>com foco em frontend</span></li>
-            </ul>
 
             <div class="pc-banner-actions">
               <a class="pc-button pc-button--primary" href="#projects">
-                Ver projetos <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                Ver projetos
+                <svg class="icon icon-down" aria-hidden="true">
+                  <use href="images/icons.svg#down" />
+                </svg>
               </a>
               <a
                 class="pc-button pc-button--secondary"
@@ -150,80 +246,58 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                LinkedIn <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                LinkedIn
+                <svg class="icon icon-external" aria-hidden="true">
+                  <use href="images/icons.svg#external" />
+                </svg>
               </a>
-            </div>
-          </div>
-
-          <img
-            class="pc-banner-background day"
-            src="images/hollow-knight-day.webp"
-            alt=""
-            aria-hidden="true"
-          />
-          <img
-            class="pc-banner-background night"
-            src="images/hollow-knight-night.webp"
-            alt=""
-            aria-hidden="true"
-          />
-
-          <ul class="pc-banner-social-links" aria-label="Redes e contato">
-            <li>
               <a
-                class="pc-banner-social-link"
+                class="pc-social"
                 href="https://github.com/PauloRCardoso"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Acessar GitHub"
-                ><i class="fa-brands fa-github" aria-hidden="true"></i
+                ><svg class="icon icon-github" aria-hidden="true">
+                  <use href="images/icons.svg#github" /></svg
               ></a>
-            </li>
-            <li>
               <a
-                class="pc-banner-social-link"
-                href="https://www.linkedin.com/in/paulorcardoso1/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Acessar LinkedIn"
-                ><i class="fa-brands fa-linkedin" aria-hidden="true"></i
-              ></a>
-            </li>
-            <li>
-              <a
-                class="pc-banner-social-link"
+                class="pc-social"
                 href="https://wa.me/5586998334807"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Entrar em contato pelo WhatsApp"
-                ><i class="fa-brands fa-whatsapp" aria-hidden="true"></i
+                ><svg class="icon icon-whatsapp" aria-hidden="true">
+                  <use href="images/icons.svg#whatsapp" /></svg
               ></a>
-            </li>
-          </ul>
+            </div>
+          </div>
+
+          <a class="pc-descend" href="#about" aria-label="Ir para Atuação">
+            <svg viewBox="0 0 124 48" fill="none" stroke="currentColor" aria-hidden="true">
+              <path
+                d="M1 15c26 0 40-5 53 7-12-6-23-1-27-4s3-7 6-2M123 15c-26 0-40-5-53 7 12-6 23-1 27-4s-3-7-6-2"
+              />
+              <path d="M62 3q1 9 7 12-6 3-7 12-1-9-7-12 6-3 7-12Z" fill="currentColor" />
+              <path class="pc-chevron" d="M50 26q9 4 12 10 3-6 12-10" stroke-width="2" />
+            </svg>
+          </a>
         </section>
 
         <section class="pc-skills" id="about" data-depth="2">
           <div class="pc-section-heading pc-skills-heading">
-            <p class="pc-eyebrow">Como eu atuo</p>
-            <h2>Código com <b>contexto de produto.</b></h2>
-            <div class="pc-skills-summary">
-              <p>
-                Minha atuação principal está no frontend: sou responsável pela criação, evolução e
-                manutenção das interfaces das plataformas em que trabalho. Também atuo no backend,
-                principalmente com APIs, regras de negócio, integrações e manutenção de
-                funcionalidades existentes.
-              </p>
-              <p>
-                Trabalho em produtos para os setores público e privado, acompanhando sua evolução do
-                conceito à operação em produção.
-              </p>
-            </div>
+            <h2>Como eu <em>atuo</em></h2>
+            <p>
+              Acompanho produtos dos setores público e privado desde a ideia até a operação em
+              produção. Sou responsável pelas interfaces e também trabalho nas APIs, nas integrações
+              e nas regras de negócio.
+            </p>
           </div>
 
           <div class="pc-work-grid">
             <article class="pc-work-card">
-              <span class="pc-work-card-index">01</span>
-              <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+              <svg class="icon icon-frontend" aria-hidden="true">
+                <use href="images/icons.svg#frontend" />
+              </svg>
               <h3>Frontend</h3>
               <p>
                 Criação e manutenção de interfaces web, arquitetura de componentes e evolução
@@ -238,8 +312,9 @@
             </article>
 
             <article class="pc-work-card">
-              <span class="pc-work-card-index">02</span>
-              <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+              <svg class="icon icon-backend" aria-hidden="true">
+                <use href="images/icons.svg#backend" />
+              </svg>
               <h3>Backend</h3>
               <p>
                 Desenvolvimento de APIs, regras de negócio, integrações e manutenção de serviços.
@@ -253,8 +328,9 @@
             </article>
 
             <article class="pc-work-card">
-              <span class="pc-work-card-index">03</span>
-              <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+              <svg class="icon icon-mobile" aria-hidden="true">
+                <use href="images/icons.svg#mobile" />
+              </svg>
               <h3>Mobile</h3>
               <p>
                 Aplicativos Gojus e Orby, incluindo versões e customizações para clientes
@@ -284,31 +360,124 @@
 
         <section class="pc-projects" id="projects" data-depth="3">
           <div class="pc-section-heading pc-projects-infos">
-            <p class="pc-eyebrow">Trabalho em produção</p>
-            <h2>Produtos que traduzem minha <b>experiência.</b></h2>
-            <p class="pc-projects-summary">
-              Atuação contínua em plataformas web e mobile, com responsabilidades claras no frontend
-              e participação no backend. Hoje, Orby e Gojus concentram essa experiência.
+            <h2>Projetos em <em>produção</em></h2>
+            <p>
+              Hoje, meu trabalho se concentra em duas plataformas de gestão, o Orby e o Gojus.
+              Desenvolvo as interfaces web, contribuo no backend e trabalho nos aplicativos.
             </p>
           </div>
 
           <div class="pc-featured-projects">
             <article class="pc-projects-item pc-projects-item--featured">
-              <img
-                class="pc-projects-item-preview"
-                src="images/home-orby.webp"
-                alt="Landing page atual do Orby"
-                loading="lazy"
-              />
+              <div class="pc-demo demo-orby">
+                <!-- prettier-ignore -->
+                <svg class="project-stage" viewBox="0 0 640 380" role="img"
+                  aria-label="Orby. A remessa de 18 processos é assinada digitalmente, enviada e aceita pela Câmara Municipal.">
+                  <defs>
+                    <pattern id="orby-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+                      <path d="M36 0H0V36" fill="none" stroke="#2683a6" stroke-opacity=".13"/>
+                    </pattern>
+                    <linearGradient id="orby-seal" x2="1" y2="1">
+                      <stop stop-color="#14d2aa"/><stop offset="1" stop-color="#007666"/>
+                    </linearGradient>
+                    <linearGradient id="orby-foil" x2=".7" y2="1">
+                      <stop stop-color="#fff"/><stop offset="1" stop-color="#c2def2"/>
+                    </linearGradient>
+                    <g id="orby-paper">
+                      <path d="M220 86Q206 86 206 100V279Q206 293 220 293H420Q434 293 434 279V124L396 86Z"
+                        fill="white" stroke="#c4dbea" stroke-width="1.5"/>
+                      <path d="M396 86V112Q396 124 408 124H434" fill="url(#orby-foil)"/>
+                      <path d="M231 182h139m-139 16h177m-177 16h97" fill="none" stroke="#d7e5ef"
+                        stroke-width="7" stroke-linecap="round"/>
+                    </g>
+                    <g id="orby-column">
+                      <path d="M0 0h20l-1 8H1Z M2 8h16v62H2Z M0 70h20v7H0Z" fill="url(#orby-foil)" stroke="#558dae"/>
+                      <path d="M8 13v52m5-52v52" stroke="#91bedb" stroke-width="2"/>
+                    </g>
+                    <g id="orby-particle">
+                      <circle r="13" fill="#01b292" opacity=".12"/>
+                      <circle r="6" fill="url(#orby-seal)" stroke="white" stroke-width="2"/>
+                    </g>
+                  </defs>
+                  <path fill="url(#orby-grid)" d="M0 0H640V380H0Z"/>
+                  <image href="images/projects/orby.png" x="24" y="16" width="127" height="41" style="mix-blend-mode:multiply"/>
+                  <path stroke="#b8d4e2" stroke-width="2" d="M171 22v30"/>
+                  <text x="192" y="44" fill="#203f58" font-size="22" font-weight="610">Remessa nº 2026/0142</text>
+
+                  <g fill="none" stroke="#3c9db9">
+                    <ellipse cx="320" cy="192" rx="285" ry="94" transform="rotate(-12 320 192)" opacity=".28"/>
+                    <ellipse cx="320" cy="192" rx="264" ry="72" transform="rotate(14 320 192)" opacity=".32" stroke-dasharray="4 6"/>
+                    <ellipse cx="320" cy="192" rx="219" ry="102" opacity=".18"/>
+                  </g>
+                  <g transform="rotate(-12 320 192)">
+                    <use class="satellite" href="#orby-particle" x="35" y="192"/>
+                    <use class="satellite" href="#orby-particle" x="605" y="192"/>
+                  </g>
+
+                  <g class="packet">
+                    <g class="project-shadow">
+                      <use class="sheet" href="#orby-paper" transform="rotate(-12 320 270)"/>
+                      <use class="sheet" href="#orby-paper" transform="rotate(10 320 270)"/>
+                      <use href="#orby-paper"/>
+                    </g>
+                    <text x="229" y="125" font-size="26" font-weight="720">Protocolo</text>
+                    <text x="229" y="154" fill="#37627d" font-size="21" font-weight="540">18 processos</text>
+                    <path stroke="#a9c5d9" stroke-width="1.5" d="M229 271h124"/>
+                    <path class="signature" d="M227 254c20-22 50-30 31-4-26 36-24 9-8-13 9-12 2 14-1 18 15-20 16-6 9 2 10-12 14-18 12-8s12-1 19-15c8-16-25 38-7 24 16-13 27-21 35-27-21 10-39 39-17 25s23-10 13-1c-5 6 12-5 31-4"
+                      pathLength="1" stroke-dasharray="1" stroke="#1864ab" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
+                    <g class="seal project-shadow">
+                      <path d="M373 274l-10 43 19-8 13 13 7-43 13 43 12-16 20 4-18-47Z" fill="#007566"/>
+                      <circle cx="402" cy="262" r="41" fill="url(#orby-seal)" stroke="white" stroke-width="4"/>
+                      <circle cx="402" cy="262" r="32" stroke="#99f6de" fill="none" stroke-dasharray="2 3" stroke-width="2"/>
+                      <path d="M402 241q8 6 18 7c0 18-3 25-18 34-15-9-18-16-18-34q10-1 18-7Z" fill="#fff"/>
+                      <path d="M394 260l6 6 10-12" fill="none" stroke="#019d81" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                  </g>
+
+                  <g class="chamber project-shadow" opacity="0">
+                    <g fill="#16567d">
+                      <path d="M501 148V83" stroke="#20496a" stroke-width="4"/>
+                      <path d="M503 87c18-12 24 7 48-1v28c-23 9-30-11-48 1Z" fill="url(#orby-seal)"/>
+                      <path d="M425 192h152v86H425Z"/>
+                      <path d="M411 182l90-51 90 51v9H411Z" stroke="#2b6385" stroke-width="2" fill="url(#orby-foil)"/>
+                      <path d="M433 178l68-37 68 37Z"/>
+                      <circle cx="501" cy="163" r="8" fill="#96f2dd"/>
+                      <use href="#orby-column" x="425" y="192"/>
+                      <use href="#orby-column" x="458" y="192"/>
+                      <use href="#orby-column" x="524" y="192"/>
+                      <use href="#orby-column" x="557" y="192"/>
+                      <path d="M488 269v-37a13 13 0 0 1 26 0v37" fill="#0d344e" stroke="#85b9da" stroke-width="2"/>
+                      <path d="M418 269h166v9H418Zm-8 10h182v10H410Z" fill="url(#orby-foil)" stroke="#568bab"/>
+                    </g>
+                  </g>
+                  <path class="route" d="M228 194Q325 62 425 174" fill="none" pathLength="1" stroke-dasharray=".017 .024"
+                    stroke="#008e81" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
+                  <g class="plane project-shadow" opacity="0">
+                    <path d="M-31-24 38 0-31 24-19 0Z" fill="#14b89c" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M-20 1 34 0-30 22Z" fill="#027c70"/>
+                  </g>
+                  <g class="received" opacity="0">
+                    <circle class="echo" cx="502" cy="235" r="44" fill="#37d6af"/>
+                    <circle class="accepted project-shadow" cx="502" cy="235" r="42" fill="url(#orby-seal)" stroke="white" stroke-width="5"/>
+                    <path class="tick" d="m482 235 14 13 26-28" fill="none" stroke="white" pathLength="1" stroke-dasharray="1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <g text-anchor="middle" font-size="26" font-weight="670" fill="#0b3b56">
+                    <text class="issued" x="320" y="354" opacity="0">Remessa emitida</text>
+                    <text class="signed" x="320" y="354">Comprovante assinado</text>
+                    <text class="sent" x="320" y="354" opacity="0">Enviada à Câmara Municipal</text>
+                    <text class="done" x="320" y="354" fill="#006b59" opacity="0">Aceita pela Câmara Municipal</text>
+                  </g>
+                </svg>
+              </div>
               <div class="pc-projects-item-infos">
                 <div class="pc-projects-item-topline">
-                  <span>Produto em destaque</span><span>Web + Mobile</span>
+                  <span>Gestão pública</span><span>Web e mobile</span>
                 </div>
                 <h3 class="pc-projects-item-name">Orby</h3>
                 <p class="pc-projects-item-description">
-                  Plataforma de gestão para instituições públicas, governamentais e institucionais.
-                  Atuo na evolução do frontend e do backend, no aplicativo em React Native e em
-                  versões e customizações específicas para diferentes clientes.
+                  Plataforma de gestão para órgãos públicos e instituições. Atuo na evolução do
+                  frontend e do backend, no aplicativo em React Native e em versões e customizações
+                  específicas para diferentes clientes.
                 </p>
                 <ul class="pc-client-list" aria-label="Clientes que utilizam o Orby">
                   <li>OAB-PI</li>
@@ -322,22 +491,146 @@
                     href="https://orby.tec.br/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i
+                    >Visitar Orby
+                    <svg class="icon icon-external" aria-hidden="true">
+                      <use href="images/icons.svg#external" /></svg
                   ></a>
                 </div>
               </div>
             </article>
 
             <article class="pc-projects-item pc-projects-item--featured">
-              <img
-                class="pc-projects-item-preview"
-                src="images/home-gojus.webp"
-                alt="Tela inicial do Gojus"
-                loading="lazy"
-              />
+              <div class="pc-demo demo-gojus">
+                <!-- prettier-ignore -->
+                <svg class="project-stage" viewBox="0 0 640 380" role="img"
+                  aria-label="Gojus. O Duplo Check reúne duas capturas do despacho 108. Após a revisão, a tarefa sugerida pela IA entra na agenda de Ana Martins para 16 de dezembro, dois dias antes da data fatal.">
+                  <defs>
+                    <pattern id="gojus-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+                      <circle cx="11" cy="11" r="1.2" fill="#96cfd9" opacity=".22"/>
+                    </pattern>
+                    <path id="gojus-check" d="m0 7 6 6L18 0" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <g id="gojus-spark" fill="currentColor">
+                      <path d="M0-15Q2-2 14 0 2 2 0 15-2 2-14 0-2-2 0-15M12-18Q13-12 19-11 13-10 12-4 11-10 5-11 11-12 12-18"/>
+                    </g>
+                  </defs>
+                  <path fill="url(#gojus-dots)" d="M0 0H640V380H0Z"/>
+                  <path fill="white" d="M0 0H640V74H0Z"/>
+                  <image href="images/projects/gojus.webp" x="20" y="10" width="129" height="54"/>
+                  <path d="M167 20v34" stroke="#dbe4ef" stroke-width="2"/>
+                  <g font-size="23" font-weight="650">
+                    <text class="inbox-title" x="188" y="46">Comunicações</text>
+                    <text class="agenda-title" x="188" y="46" opacity="0">Agenda de Ana Martins</text>
+                  </g>
+
+                  <g class="inbox">
+                    <g fill="none" stroke-linecap="round" stroke-width="3">
+                      <path d="M179 167H215Q235 167 235 187V207Q235 227 255 227H322M179 287H215Q235 287 235 267V247Q235 227 255 227H322" stroke="#69a4be"/>
+                      <path class="feed" d="M179 167H215Q235 167 235 187V207Q235 227 255 227H322" stroke="#63f5d8" stroke-width="5" pathLength="1" stroke-dasharray="1"/>
+                      <path class="feed" d="M179 287H215Q235 287 235 267V247Q235 227 255 227H322" stroke="#63f5d8" stroke-width="5" pathLength="1" stroke-dasharray="1"/>
+                    </g>
+                    <g font-size="21" font-weight="650">
+                      <g class="source">
+                        <rect x="24" y="134" width="180" height="66" rx="14" fill="white"/>
+                        <g transform="translate(45 150)" fill="none" stroke="#196abc" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+                          <path d="M1 10 17 1l16 9ZM6 15v12m7-12v12m8-12v12m7-12v12M2 32h30"/>
+                        </g>
+                        <text x="93" y="175">DJEN</text>
+                      </g>
+                      <g class="source">
+                        <rect x="24" y="254" width="180" height="66" rx="14" fill="white"/>
+                        <g transform="translate(37 273)" fill="none" stroke="#196abc" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+                          <path d="M5 7H1v18q0 3 4 3h21q3 0 3-3V1H6v23q0 4-3 4M12 8h11m-11 6h11m-11 6h7"/>
+                        </g>
+                        <text x="75" y="295">Publicações</text>
+                      </g>
+                    </g>
+                    <g class="merge">
+                      <circle cx="263" cy="227" r="20" fill="#10a98c" stroke="#103b53" stroke-width="4"/>
+                      <use href="#gojus-check" x="254" y="220" color="white"/>
+                    </g>
+                    <g class="dispatch">
+                      <rect x="303" y="104" width="313" height="246" rx="18" fill="white"/>
+                      <text x="324" y="144" font-size="26" font-weight="710">Despacho #108</text>
+                      <text x="324" y="174" font-size="19" fill="#485f77">3ª Vara Cível de Teresina</text>
+                      <path d="M325 193h266" stroke="#d5dfe8" stroke-width="1.5"/>
+                      <rect class="highlight" x="320" y="237" width="230" height="29" rx="4" fill="#a4f5df"/>
+                      <g font-size="23" font-weight="530">
+                        <text x="324" y="227">Juntar documentos</text>
+                        <text x="324" y="260">em cinco dias úteis.</text>
+                      </g>
+                      <g class="double-check" color="#00836c">
+                        <path d="m325 307 6 6 13-15m-8 12 4 4 14-16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <text x="363" y="314" fill="#00725d" font-weight="700" font-size="21">Duplo Check</text>
+                      </g>
+                    </g>
+                  </g>
+
+                  <g class="calendar" opacity="0">
+                    <path d="M0 74H640V380H0Z" fill="white"/>
+                    <path d="M138 74h364v306H138Z" fill="#eef8ff"/>
+                    <path d="M0 75h640M0 151h640M0 221h640M0 291h640M0 361h640M138 75v305M502 75v305"
+                      fill="none" stroke="#dbe6ee" stroke-width="1.5"/>
+                    <circle cx="269" cy="113" r="24" fill="#126bb2"/>
+                    <g font-size="21" font-weight="580" text-anchor="middle">
+                      <text x="69" y="120" fill="#496078">Ter, 15</text>
+                      <text x="214" y="120" fill="#126bb2">Qua</text>
+                      <text x="269" y="120" fill="#fff">16</text>
+                      <text x="378" y="120" fill="#126bb2">de dezembro</text>
+                      <text x="571" y="120" fill="#496078">Qui, 17</text>
+                    </g>
+                    <g font-weight="610" font-size="18">
+                      <rect x="8" y="158" width="122" height="57" rx="8" fill="#ece9ff"/>
+                      <text x="18" y="181" fill="#564398">09h<tspan x="18" dy="22">Audiência</tspan></text>
+                      <rect x="510" y="297" width="122" height="57" rx="8" fill="#daf1fd"/>
+                      <text x="521" y="320" fill="#245e86">14h<tspan x="521" dy="22">Reunião</tspan></text>
+                    </g>
+                  </g>
+                  <g class="task" opacity="0">
+                    <rect class="task-bg project-shadow" x="62" y="98" width="516" height="259" rx="18" fill="white"/>
+                    <g class="review">
+                      <use href="#gojus-spark" x="103" y="134" color="#3554af"/>
+                      <text x="131" y="142" fill="#264b9a" font-size="21" font-weight="640">Tarefa criada pela IA</text>
+                      <text x="548" y="142" text-anchor="end" font-size="20" fill="#566780">#3108</text>
+                      <path d="M91 205h458" stroke="#d8dfeb" stroke-width="1.5"/>
+                      <g font-size="18" fill="#52657b" font-weight="530">
+                        <text x="92" y="234">Responsável</text>
+                        <text x="262" y="234">Vencimento</text>
+                        <text x="436" y="234">Data fatal</text>
+                      </g>
+                      <g font-size="23" font-weight="650">
+                        <text x="92" y="263">Ana Martins</text>
+                        <text x="262" y="263">16/12</text>
+                        <text x="436" y="263" fill="#ae3d28">18/12</text>
+                      </g>
+                      <g class="validate">
+                        <rect x="342" y="288" width="207" height="48" fill="#05795e" rx="10"/>
+                        <use href="#gojus-check" x="360" y="305" color="white"/>
+                        <text x="389" y="320" font-size="20" font-weight="650" fill="white">Validar tarefa</text>
+                      </g>
+                      <g class="pending">
+                        <circle cx="99" cy="312" r="6" fill="#e88b11"/>
+                        <text x="116" y="319" font-size="20" font-weight="570" fill="#92510a">A validar</text>
+                      </g>
+                    </g>
+                    <g class="validated" opacity="0">
+                      <g transform="translate(173 212)" stroke="#017d64" stroke-width="3" fill="none" stroke-linecap="round">
+                        <rect x="1" y="5" width="36" height="34" rx="6"/>
+                        <path d="M10 1v9m18-9v9M2 15h34"/>
+                        <use href="#gojus-check" color="#017d64" x="10" y="21"/>
+                      </g>
+                      <text x="228" y="296" fill="#006651" font-size="20" font-weight="560">Vencimento interno</text>
+                    </g>
+                    <text class="task-name" x="103" y="184" font-size="27" font-weight="690" letter-spacing="-.5">Juntar documentos<tspan class="task-object" x="364" y="184">ao processo</tspan></text>
+                  </g>
+                  <g class="pointer" opacity="0">
+                    <circle class="click" r="24" fill="none" stroke="#68dfc3" stroke-width="4"/>
+                    <path d="m0 0 10 36 7-10 10 15 8-5-10-15 13-2Z" fill="#101e35" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+                  </g>
+                </svg>
+              </div>
               <div class="pc-projects-item-infos">
                 <div class="pc-projects-item-topline">
-                  <span>Produto em destaque</span><span>Web + Mobile</span>
+                  <span>Gestão jurídica</span><span>Web e mobile</span>
                 </div>
                 <h3 class="pc-projects-item-name">Gojus</h3>
                 <p class="pc-projects-item-description">
@@ -357,7 +650,9 @@
                     href="https://gojus.com.br/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i
+                    >Visitar Gojus
+                    <svg class="icon icon-external" aria-hidden="true">
+                      <use href="images/icons.svg#external" /></svg
                   ></a>
                 </div>
               </div>
@@ -366,17 +661,24 @@
 
           <div class="pc-project-history">
             <div class="pc-project-history-heading">
-              <p class="pc-eyebrow">Outras experiências</p>
-              <h3>Experiência construída em diferentes mercados.</h3>
+              <h3>Outras experiências</h3>
             </div>
             <div class="pc-project-history-grid">
               <article class="pc-history-card">
-                <img
-                  class="pc-history-card-preview"
-                  src="images/home-obmed.webp"
-                  alt="Interface histórica da plataforma Obmed"
-                  loading="lazy"
-                />
+                <div
+                  class="pc-demo demo-obmed"
+                  role="img"
+                  aria-label="Prévia histórica da Obmed com opções de agendamento de consultas, exames e procedimentos."
+                >
+                  <div class="obmed-brand"></div>
+                  <div class="obmed-group"></div>
+                  <div class="obmed-title">Marque sua consulta <b>sem enfrentar filas.</b></div>
+                  <div class="obmed-services demo-sequence">
+                    <div><span></span>Consultas<b>Agendar</b></div>
+                    <div><span></span>Exames<b>Agendar</b></div>
+                    <div><span></span>Procedimentos<b>Agendar</b></div>
+                  </div>
+                </div>
                 <div class="pc-history-card-content">
                   <span>Saúde</span>
                   <h4>Obmed &amp; Obmed+Saúde</h4>
@@ -387,12 +689,25 @@
                 </div>
               </article>
               <article class="pc-history-card">
-                <img
-                  class="pc-history-card-preview"
-                  src="images/home-lojas-engecon.webp"
-                  alt="Interface histórica do e-commerce Lojas Engecon"
-                  loading="lazy"
-                />
+                <div
+                  class="pc-demo demo-engecon"
+                  role="img"
+                  aria-label="Prévia histórica da loja Engecon. Busca por cimento e destaques da loja de materiais de construção."
+                >
+                  <div class="engecon-brand"></div>
+                  <div class="engecon-search">
+                    <span>Cimento</span
+                    ><svg class="icon" viewBox="0 0 24 24">
+                      <circle cx="10" cy="10" r="7" />
+                      <path d="m15 15 6 6" />
+                    </svg>
+                  </div>
+                  <div class="engecon-cart"></div>
+                  <div class="engecon-offer"></div>
+                  <div class="engecon-categories demo-sequence">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
                 <div class="pc-history-card-content">
                   <span>E-commerce · ERP</span>
                   <h4>Lojas Engecon</h4>
@@ -410,12 +725,27 @@
                   rel="noopener noreferrer"
                   aria-label="Acessar o site do PlanoPDV"
                 >
-                  <img
-                    class="pc-history-card-preview"
-                    src="images/home-planopdv.webp"
-                    alt="Landing page atual do PlanoPDV"
-                    loading="lazy"
-                  />
+                  <div
+                    class="pc-demo demo-pdv"
+                    role="img"
+                    aria-label="Prévia do painel de varejo do PlanoPDV com vendas do dia, ticket médio, contas a receber e gráfico de vendas da semana."
+                  >
+                    <div class="pdv-brand"></div>
+                    <div class="pdv-panel">
+                      <div class="pdv-values demo-sequence">
+                        <div>Vendas do dia<b>R$ 8.472,90</b></div>
+                        <div>Ticket médio<b>R$ 96,30</b></div>
+                        <div>A receber<b>R$ 21.940,00</b></div>
+                      </div>
+                      <div class="pdv-chart">
+                        Vendas na semana
+                        <div class="pdv-bars demo-sequence">
+                          <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span
+                          ><span>Sex</span><span>Sáb</span><span>Dom</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </a>
                 <div class="pc-history-card-content">
                   <span>Gestão · ERP</span>
@@ -430,17 +760,32 @@
                     rel="noopener noreferrer"
                   >
                     Visitar site
-                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    <svg class="icon icon-external" aria-hidden="true">
+                      <use href="images/icons.svg#external" />
+                    </svg>
                   </a>
                 </div>
               </article>
               <article class="pc-history-card">
-                <img
-                  class="pc-history-card-preview"
-                  src="images/marketplace-nexthome.webp"
-                  alt="Interface histórica do marketplace Next Home"
-                  loading="lazy"
-                />
+                <div
+                  class="pc-demo demo-next"
+                  role="img"
+                  aria-label="Exemplo de busca na interface histórica da Next Home. Seleção de compra, cidade, valor máximo e número de quartos."
+                >
+                  <div class="next-brand"></div>
+                  <div class="next-form">
+                    <div class="next-tabs">
+                      <span>Alugar</span><span>Comprar</span><span>Temporada</span>
+                    </div>
+                    <div class="next-criteria demo-sequence">
+                      <div>Cidade<b>Teresina</b></div>
+                      <div>Bairro<b>Centro</b></div>
+                      <div>Valor<b>Até R$ 400 mil</b></div>
+                      <div>Quartos<b>2 quartos</b></div>
+                    </div>
+                    <div class="next-submit">Encontrar imóveis</div>
+                  </div>
+                </div>
                 <div class="pc-history-card-content">
                   <span>Imobiliário</span>
                   <h4>Next Home</h4>
@@ -455,8 +800,8 @@
 
           <div class="pc-personal-projects">
             <div>
-              <p class="pc-eyebrow">Código aberto</p>
               <h3>Projetos pessoais</h3>
+              <p>Código aberto no GitHub</p>
             </div>
             <ul>
               <li>
@@ -467,7 +812,9 @@
                   rel="noopener noreferrer"
                   aria-label="Ver AnimeLand no GitHub"
                 >
-                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  <svg class="icon icon-github" aria-hidden="true">
+                    <use href="images/icons.svg#github" />
+                  </svg>
                 </a>
               </li>
               <li>
@@ -478,7 +825,9 @@
                   rel="noopener noreferrer"
                   aria-label="Ver Currency Converter no GitHub"
                 >
-                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  <svg class="icon icon-github" aria-hidden="true">
+                    <use href="images/icons.svg#github" />
+                  </svg>
                 </a>
               </li>
             </ul>
@@ -487,27 +836,23 @@
 
         <section class="pc-contact" id="contact" data-depth="4">
           <div class="pc-contact-copy">
-            <p class="pc-eyebrow">Vamos conversar</p>
-            <h2>Tem um produto para <span>construir ou evoluir?</span></h2>
+            <h2>Vamos <em>conversar?</em></h2>
             <p>
-              Posso contribuir na construção de interfaces, APIs, integrações e aplicativos mobile.
-              Escolha o canal que for melhor para você.
+              Tem um produto para construir ou evoluir? Posso ajudar com interfaces web, APIs,
+              integrações e aplicativos. Escolha o melhor canal para falar comigo.
             </p>
-            <ul class="pc-contact-scope" aria-label="Áreas para contato">
-              <li>Web</li>
-              <li>Mobile</li>
-              <li>APIs</li>
-              <li>Integrações</li>
-            </ul>
           </div>
           <ul class="pc-contact-links">
             <li>
               <a href="https://wa.me/5586998334807" target="_blank" rel="noopener noreferrer">
                 <span class="pc-contact-link-icon"
-                  ><i class="fa-brands fa-whatsapp" aria-hidden="true"></i
+                  ><svg class="icon icon-whatsapp" aria-hidden="true">
+                    <use href="images/icons.svg#whatsapp" /></svg
                 ></span>
                 <span><strong>WhatsApp</strong><small>Mensagem direta</small></span>
-                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                <svg class="icon icon-external" aria-hidden="true">
+                  <use href="images/icons.svg#external" />
+                </svg>
               </a>
             </li>
             <li>
@@ -517,19 +862,25 @@
                 rel="noopener noreferrer"
               >
                 <span class="pc-contact-link-icon"
-                  ><i class="fa-brands fa-linkedin" aria-hidden="true"></i
+                  ><svg class="icon icon-linkedin" aria-hidden="true">
+                    <use href="images/icons.svg#linkedin" /></svg
                 ></span>
                 <span><strong>LinkedIn</strong><small>Perfil profissional</small></span>
-                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                <svg class="icon icon-external" aria-hidden="true">
+                  <use href="images/icons.svg#external" />
+                </svg>
               </a>
             </li>
             <li>
               <a href="https://github.com/PauloRCardoso" target="_blank" rel="noopener noreferrer">
                 <span class="pc-contact-link-icon"
-                  ><i class="fa-brands fa-github" aria-hidden="true"></i
+                  ><svg class="icon icon-github" aria-hidden="true">
+                    <use href="images/icons.svg#github" /></svg
                 ></span>
                 <span><strong>GitHub</strong><small>Código e projetos</small></span>
-                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                <svg class="icon icon-external" aria-hidden="true">
+                  <use href="images/icons.svg#external" />
+                </svg>
               </a>
             </li>
           </ul>
@@ -538,16 +889,13 @@
 
       <footer class="pc-footer">
         <p>© <span id="pc-current-year">2026</span> Paulo Ricardo.</p>
-        <a href="#home">Voltar ao topo <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+        <a href="#home"
+          >Voltar ao topo
+          <svg class="icon icon-up" aria-hidden="true"><use href="images/icons.svg#up" /></svg
+        ></a>
       </footer>
     </div>
 
-    <button id="pc-switch-theme" type="button" aria-label="Ativar tema escuro" aria-pressed="false">
-      <i class="fa-regular fa-sun" aria-hidden="true"></i>
-      <i class="fa-regular fa-moon" aria-hidden="true"></i>
-    </button>
-    <audio id="pc-background-sound" loop preload="none">
-      <source type="audio/mpeg" />
-    </audio>
+    <audio id="pc-background-sound" loop preload="none"></audio>
   </body>
 </html>

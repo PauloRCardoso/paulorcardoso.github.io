@@ -1,165 +1,71 @@
-.pc-skills {
-  border-top: 1px solid var(--border-color);
-}
-.pc-skills-heading {
-  margin-bottom: 52px;
-}
-
-.pc-skills-summary {
-  display: grid;
-  gap: 14px;
-  margin-top: 24px;
-  color: var(--secondary-text-color);
-  font-size: 1.04rem;
-  line-height: 1.75;
-}
-
-.pc-work-grid {
-  display: grid;
-  gap: 18px;
-  grid-template-columns: repeat(3, 1fr);
-}
-
 .pc-work-card {
-  position: relative;
-  display: flex;
-  min-height: 340px;
-  flex-direction: column;
-  padding: 30px;
-  overflow: hidden;
-  border: 1px solid var(--border-color);
-  border-radius: 18px;
-  background: var(--surface-background);
-  box-shadow: 0 14px 36px var(--shadow-color);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-.pc-work-card:hover {
-  border-color: color-mix(in srgb, var(--secondary-color) 55%, var(--border-color));
-  box-shadow: 0 20px 46px var(--shadow-color);
-  transform: translateY(-6px);
-}
-
-.animations-ready .pc-work-card.pc-reveal.is-visible:hover {
-  transform: translateY(-6px);
-}
-
-.pc-work-card::after {
-  position: absolute;
-  right: -30px;
-  bottom: -55px;
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--secondary-color) 8%, transparent);
-  content: '';
-}
-
-.pc-work-card-index {
-  position: absolute;
-  top: 24px;
-  right: 26px;
-  color: var(--border-color);
-  font-size: 2rem;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.pc-work-card > i {
   display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border-radius: 12px;
-  color: var(--secondary-color);
-  background: var(--surface-accent);
-  font-size: 1.15rem;
+  grid-template-columns: 32px 1fr 2.3fr 1.7fr;
+  gap: clamp(16px, 2vw, 32px);
+  border-top: 1px solid var(--rule);
+  padding: 30px 0;
+  align-items: start;
 }
-
+.pc-work-card > .icon {
+  width: 28px;
+  height: 28px;
+  color: var(--accent);
+  stroke-width: 1.5;
+}
 .pc-work-card h3 {
-  margin-top: 36px;
-  color: var(--primary-text-color);
-  font-size: 1.45rem;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
 }
-
-.pc-work-card > p {
-  margin: 10px 0 26px;
-  color: var(--secondary-text-color);
-  font-size: 0.94rem;
-  line-height: 1.65;
-}
-
-.pc-tag-list {
-  position: relative;
-  z-index: 1;
+.pc-toolbox,
+.pc-toolbox ul,
+.pc-tag-list,
+.pc-client-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin-top: auto;
-}
-
-.pc-tag-list li,
-.pc-toolbox li {
-  padding: 6px 9px;
-  border: 1px solid var(--border-color);
-  border-radius: 7px;
-  color: var(--primary-text-color);
-  background: var(--surface-muted);
-  font-size: 0.74rem;
-  font-weight: 700;
-  list-style: none;
-}
-
-.pc-toolbox {
-  display: flex;
   align-items: center;
-  gap: 28px;
-  margin-top: 18px;
-  padding: 20px 24px;
-  border: 1px solid var(--border-color);
-  border-radius: 14px;
-  background: var(--surface-background);
-}
-
-.pc-toolbox > span {
-  flex: none;
-  color: var(--secondary-text-color);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.pc-toolbox ul {
-  display: flex;
-  flex-wrap: wrap;
   gap: 8px;
 }
-
-@media (max-width: 900px) {
-  .pc-work-grid {
-    grid-template-columns: 1fr;
-  }
-
+.pc-tag-list li,
+.pc-client-list li {
+  font-size: 0.875rem;
+  font-weight: 550;
+  background: var(--muted);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+.pc-toolbox {
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+  gap: 12px 36px;
+}
+.pc-toolbox span {
+  font-weight: 620;
+}
+.pc-toolbox ul {
+  gap: 6px 20px;
+  font-size: 0.94rem;
+  color: var(--text);
+}
+@media (max-width: 980px) {
   .pc-work-card {
-    min-height: 280px;
+    grid-template-columns: 28px 1fr 2.5fr;
+    gap: 14px;
+  }
+  .pc-tag-list {
+    grid-column: 3;
   }
 }
-
-@media (max-width: 620px) {
-  .pc-skills-heading {
-    margin-bottom: 36px;
-  }
-
+@media (max-width: 680px) {
   .pc-work-card {
-    min-height: 300px;
-    padding: 24px;
+    grid-template-columns: 26px 1fr;
+    padding-block: 24px;
   }
-
-  .pc-toolbox {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 14px;
+  .pc-work-card p,
+  .pc-tag-list {
+    grid-column: 1/-1;
+  }
+  .pc-work-card > .icon {
+    width: 24px;
+    height: 24px;
   }
 }
