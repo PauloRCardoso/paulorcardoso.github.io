@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Currículo de Paulo Ricardo, engenheiro de software Full Stack: experiência profissional, tecnologias e contatos."
+      content="Currículo de Paulo Ricardo, engenheiro de software Full Stack com experiência em Vue.js, TypeScript, Python, Django, React Native e IA aplicada."
     />
     <link rel="canonical" href="https://paulorcardoso.dev/docs/cv.html" />
     <link rel="icon" href="../favicon.ico" sizes="any" />
@@ -15,16 +15,19 @@
         font-family: Inter;
         src: url('../fonts/inter-400.woff2') format('woff2');
         font-weight: 400;
+        font-display: swap;
       }
       @font-face {
         font-family: Inter;
         src: url('../fonts/inter-600.woff2') format('woff2');
         font-weight: 600;
+        font-display: swap;
       }
       @font-face {
         font-family: Inter;
         src: url('../fonts/inter-700.woff2') format('woff2');
         font-weight: 700;
+        font-display: swap;
       }
       @page {
         size: A4;
@@ -38,22 +41,31 @@
         --ink: #10283f;
         --accent: #085c7e;
         --rule: #cadbe5;
-        color: #2f4659;
-        font:
-          400 11pt/1.5 Inter,
-          sans-serif;
-      }
-      header,
-      .job-heading {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        column-gap: 12px;
+        color: #293e50;
+        font: 400 11pt/1.44 Inter, sans-serif;
       }
       header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        column-gap: 1em;
         align-items: center;
-        padding-bottom: 14pt;
-        border-bottom: 1.7pt solid var(--accent);
+        padding-bottom: 12pt;
+        border-bottom: 1.6pt solid var(--accent);
+      }
+      .portrait {
+        grid-area: 1 / 2 / 3;
+        width: 7.2em;
+        aspect-ratio: 9 / 10;
+        overflow: hidden;
+        border-radius: 8px;
+      }
+      .portrait img {
+        display: block;
+        position: relative;
+        left: 50%;
+        width: 220%;
+        height: auto;
+        transform: translate(-50%, -1.5%);
       }
       h1,
       h3,
@@ -61,55 +73,65 @@
         color: var(--ink);
       }
       h1 {
-        font-size: 31pt;
-        line-height: 1.12;
+        font-size: 2.82em;
+        line-height: 1.1;
         letter-spacing: -0.035em;
-        font-weight: 700;
       }
       .role {
-        margin-top: 6pt;
-        font-size: 12.5pt;
+        margin-top: 4pt;
+        font-size: 1.16em;
         color: var(--accent);
         font-weight: 600;
       }
       address {
-        display: grid;
-        gap: 1pt;
-        text-align: right;
         font-style: normal;
-        font-size: 9.5pt;
+        font-size: 0.9em;
+        line-height: 1.6;
+        margin-top: 6pt;
+      }
+      address p {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1.25em;
       }
       a {
         color: var(--accent);
-        text-decoration: none;
+        text-underline-offset: 0.18em;
+        text-decoration-color: var(--rule);
+        overflow-wrap: anywhere;
       }
-      a:hover {
-        text-decoration: underline;
+      a:hover,
+      a:focus-visible {
+        text-decoration-color: currentColor;
       }
       section {
-        margin-top: 16pt;
+        margin-top: 14pt;
       }
       h2 {
         color: var(--accent);
-        font-size: 13.5pt;
+        font-size: 1.26em;
         line-height: 1.3;
         letter-spacing: -0.02em;
-        margin-bottom: 6pt;
+        margin-bottom: 5pt;
+      }
+      .job-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        column-gap: 1em;
       }
       h3 {
-        font-size: 12pt;
+        font-size: 1.08em;
         line-height: 1.4;
         letter-spacing: -0.015em;
       }
       h3 span {
-        font-size: 10.5pt;
         font-weight: 400;
         letter-spacing: normal;
       }
       .period {
-        flex: none;
-        font-size: 9.5pt;
-        font-weight: 400;
+        font-size: 0.9em;
         color: #405c73;
         font-variant-numeric: tabular-nums;
       }
@@ -150,20 +172,40 @@
       }
       @media screen {
         body {
-          max-width: 210mm;
+          max-width: 52rem;
           margin: auto;
           padding: min(6vw, 16mm);
+          font-size: 1rem;
+          line-height: 1.55;
+        }
+        section {
+          margin-top: 1.6em;
         }
       }
-      @media screen and (max-width: 660px) {
-        header,
-        .job-heading {
-          display: grid;
-          gap: 4pt;
+      @media screen and (max-width: 43rem) {
+        header {
+          column-gap: 0.75em;
+        }
+        .portrait {
+          width: clamp(4.25em, 19vw, 6em);
+          grid-row: 1;
+        }
+        h1 {
+          font-size: clamp(1.55em, 7.6vw, 2.6em);
+        }
+        .role {
+          font-size: 1em;
+          line-height: 1.35;
+          text-wrap: balance;
         }
         address {
-          text-align: left;
-          margin-top: 6pt;
+          grid-column: 1 / -1;
+          margin-top: 0.9em;
+          line-height: 1.8;
+        }
+        .job-heading {
+          display: grid;
+          gap: 0.15em;
         }
       }
     </style>
@@ -175,60 +217,77 @@
         <p class="role">Engenheiro de Software Full Stack · IA aplicada</p>
       </div>
       <address>
-        <a href="mailto:paulorcardoso@gmail.com">paulorcardoso@gmail.com</a>
-        <a href="https://paulorcardoso.dev/">paulorcardoso.dev</a>
-        <a href="https://www.linkedin.com/in/paulorcardoso1/">linkedin.com/in/paulorcardoso1</a>
-        <a href="https://github.com/PauloRCardoso">github.com/PauloRCardoso</a>
+        <p>
+          <a href="mailto:paulorcardoso@gmail.com">paulorcardoso@gmail.com</a>
+          <a href="https://paulorcardoso.dev/">paulorcardoso.dev</a>
+        </p>
+        <p>
+          <a href="https://www.linkedin.com/in/paulorcardoso1/">linkedin.com/in/paulorcardoso1</a>
+          <a href="https://github.com/PauloRCardoso">github.com/PauloRCardoso</a>
+        </p>
       </address>
+      <div class="portrait">
+        <img src="../images/profile.webp" alt="" width="640" height="640" />
+      </div>
     </header>
     <section>
-      <h2>Perfil</h2>
+      <h2>Resumo profissional</h2>
       <p>
-        Engenheiro de software Full Stack com mais de 7 anos de experiência em produtos web e mobile
-        para os setores público e privado. Trabalho de ponta a ponta, da concepção à operação em
-        produção: interfaces, APIs, regras de negócio, arquitetura e integrações. Integro LLMs e
-        automação a sistemas reais.
+        Desenvolvo produtos web e mobile há mais de 7 anos. Uso Vue.js, Python e React Native em
+        plataformas de gestão jurídica e pública. Também integro modelos de
+        linguagem (LLMs) a fluxos de trabalho com revisão humana.
       </p>
     </section>
     <section>
       <h2>Experiência profissional</h2>
       <article>
         <div class="job-heading">
-          <h3>Gojus <span>· Desenvolvedor Full Stack</span></h3>
-          <span class="period">out. 2020 – atual</span>
+          <h3>Desenvolvedor Full Stack <span>· Gojus</span></h3>
+          <span class="period">10/2019 – atual</span>
         </div>
         <ul>
           <li>
-            Desenvolvo e evoluo o Gojus, plataforma de gestão jurídica para escritórios de
-            advocacia, e o Orby, plataforma de gestão pública utilizada pela OAB-PI, pela ALEPI e
-            pelas prefeituras de Picos e São Miguel.
-          </li>
-          <li>Desenvolvo e mantenho APIs, integrações e regras de negócio com Python e Django.</li>
-          <li>
-            Sou responsável pela arquitetura, criação e manutenção das interfaces web em Vue.js e
-            TypeScript.
+            Sou o criador e responsável pelo frontend do
+            <strong><a href="https://gojus.com.br/">Gojus</a></strong>, plataforma para escritórios
+            de advocacia, e do <strong><a href="https://orby.tec.br/">Orby</a></strong>, de gestão
+            pública, em <strong>Vue.js e TypeScript</strong>.
           </li>
           <li>
-            Desenvolvo os aplicativos Gojus e Orby em React Native e mantenho versões e
-            customizações para cada instituição.
+            Criei e mantenho os aplicativos dos dois produtos em <strong>React Native</strong>, com
+            versões personalizadas para cada instituição.
           </li>
-          <li>Trabalhei no Obmed e no Obmed+Saúde, plataformas de assistência médica.</li>
+          <li>
+            No backend, faço parte da equipe que desenvolve APIs, integrações e regras de negócio em
+            <strong>Python e Django</strong>.
+          </li>
+          <li>
+            Participo do desenvolvimento do <strong>AuditorIA</strong>, assistente de IA do Gojus
+            que consulta dados.
+          </li>
+          <li>
+            No fluxo de comunicações do Gojus, a IA sugere uma tarefa a partir de uma publicação. A
+            equipe jurídica revisa a sugestão antes de incluir a tarefa na agenda.
+          </li>
+          <li>
+            O Orby é usado por quatro instituições: OAB-PI, ALEPI e prefeituras de Picos e São
+            Miguel.
+          </li>
+          <li>Também trabalhei nas plataformas de assistência médica Obmed e Obmed+Saúde.</li>
         </ul>
       </article>
       <article>
         <div class="job-heading">
-          <h3>PlanoPDV <span>· Desenvolvedor Web</span></h3>
-          <span class="period">nov. 2023 – jan. 2024</span>
+          <h3>Desenvolvedor Web <span>· PlanoPDV</span></h3>
+          <span class="period">11/2023 – 01/2024</span>
         </div>
         <p>
-          Criei a página de apresentação do produto e o frontend do ERP para micro e pequenas
-          empresas.
+          Criei a página de apresentação e o frontend do ERP para micro e pequenas empresas.
         </p>
       </article>
       <article>
         <div class="job-heading">
-          <h3>Lojas Engecon <span>· Desenvolvedor Web</span></h3>
-          <span class="period">out. 2022 – jan. 2024</span>
+          <h3>Desenvolvedor Web <span>· Lojas Engecon</span></h3>
+          <span class="period">10/2022 – 01/2024</span>
         </div>
         <p>
           Desenvolvi o frontend do e-commerce de materiais de construção e participei do
@@ -237,25 +296,24 @@
       </article>
       <article>
         <div class="job-heading">
-          <h3>Next Home <span>· Desenvolvedor Web</span></h3>
-          <span class="period">abr. 2021 – ago. 2021</span>
+          <h3>Desenvolvedor Web <span>· Next Home</span></h3>
+          <span class="period">04/2021 – 08/2021</span>
         </div>
         <p>
-          Reescrevi as interfaces do site, do marketplace imobiliário e do sistema de gestão da
-          plataforma.
+          Reescrevi as interfaces do site, do marketplace imobiliário e do sistema de gestão.
         </p>
       </article>
     </section>
     <section class="skills">
-      <h2>Tecnologias e ferramentas</h2>
+      <h2>Competências técnicas</h2>
+      <p><strong>Frontend</strong> · Vue.js, TypeScript, Nuxt e PrimeVue</p>
       <p>
-        <strong>Frontend</strong> · Vue.js 2 e 3, TypeScript, JavaScript, Nuxt.js, Tailwind CSS,
-        HTML5 e CSS3
+        <strong>Backend</strong> · Python, Django, FastAPI, PostgreSQL, Redis, Celery, OAuth 2.0 e
+        WebSocket
       </p>
-      <p><strong>Backend</strong> · Python, Django, Node.js e APIs REST</p>
-      <p><strong>Mobile</strong> · React Native</p>
-      <p><strong>IA e automação</strong> · LLMs, agentes e tool calling</p>
-      <p><strong>Ferramentas</strong> · Docker, Git, GitHub e Linux</p>
+      <p><strong>Mobile</strong> · React Native e Expo</p>
+      <p><strong>IA e automação</strong> · LLMs, agentes, MCP e RAG</p>
+      <p><strong>Testes e ferramentas</strong> · Vitest, Playwright, pytest e Docker</p>
     </section>
   </body>
 </html>
