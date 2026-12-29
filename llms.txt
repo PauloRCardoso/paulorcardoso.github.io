@@ -1,0 +1,30 @@
+# Paulo Ricardo
+
+> Engenheiro de software Full Stack com mais de 7 anos de experiência em produtos web e mobile: interfaces, APIs, regras de negócio, arquitetura, integrações e inteligência artificial aplicada.
+
+Paulo Ricardo (PauloRCardoso no GitHub) desenvolve produtos para os setores público e privado, da concepção à operação em produção.
+
+- Frontend: Vue 2 e 3, TypeScript, Nuxt.js e Tailwind CSS
+- Backend: Python, Django, Node.js e REST APIs
+- Mobile: React Native
+- IA e automação: LLMs, agentes e tool calling
+
+## Projetos em produção
+
+- [Gojus](https://gojus.com.br/): plataforma de gestão jurídica para escritórios de advocacia. Paulo é responsável pelo frontend e desenvolve APIs, regras de negócio, integrações e o aplicativo.
+- [Orby](https://orby.tec.br/): plataforma de gestão para órgãos públicos e instituições, utilizada por OAB-PI, ALEPI, Picos e São Miguel. Paulo desenvolve o frontend, o backend e o aplicativo.
+
+## Outras experiências
+
+- Obmed e Obmed+Saúde: plataformas de assistência médica.
+- Lojas Engecon: frontend do e-commerce e participação no ERP.
+- [PlanoPDV](https://planopdv.com.br/): landing page e frontend do ERP para micro e pequenas empresas.
+- Next Home: interfaces do site, do marketplace imobiliário e do sistema de gestão.
+
+## Páginas e contato
+
+- [Portfólio](https://paulorcardoso.dev/)
+- [Currículo em HTML](https://paulorcardoso.dev/docs/cv.html)
+- [Currículo em PDF](https://paulorcardoso.dev/docs/cv.pdf)
+- [LinkedIn](https://www.linkedin.com/in/paulorcardoso1/)
+- [GitHub](https://github.com/PauloRCardoso)
